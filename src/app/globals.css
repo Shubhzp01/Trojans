@@ -1,17 +1,179 @@
 @import "tailwindcss";
 
-:root {
+/* Sentinel Design System v2 — "Forensic Ledger" Tokens (WCAG 2.2 AA verified) */
+:root,
+[data-theme="dark"] {
   color-scheme: dark;
+  --surface-canvas: #0c0d0f;
+  --surface-base: #131519;
+  --surface-raised: #191c22;
+  --surface-subtle: #161920;
+  --border-subtle: #252a33;
+  --border-strong: #323946;
+  --border-control: #5e687a;
+
+  --text-primary: #edeff3;
+  --text-secondary: #a3acb9;
+  --text-muted: #8a94a6;
+
+  --accent-solid: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-fg: #ffffff;
+  --accent-text: #7fb3ff;
+  --accent-tint: #101f33;
+  --focus-ring: #60a5fa;
+
+  --success-bg: #10241b;
+  --success-border: #1e4d38;
+  --success-fg: #6ee7b7;
+  --success-solid: #10b981;
+
+  --warning-bg: #261c0b;
+  --warning-border: #594115;
+  --warning-fg: #fcd34d;
+  --warning-solid: #d97706;
+
+  --danger-bg: #2a1215;
+  --danger-border: #5e2329;
+  --danger-fg: #fda4af;
+  --danger-solid: #b91c1c;
+  --danger-hover: #991b1b;
+
+  --info-bg: #101f33;
+  --info-border: #1f3a5f;
+  --info-fg: #93c5fd;
+
+  --shadow-float: 0 18px 48px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--border-subtle);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --surface-canvas: #f6f6f3;
+  --surface-base: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-subtle: #efefeb;
+  --border-subtle: #ddddd6;
+  --border-strong: #c7c7be;
+  --border-control: #7b8494;
+
+  --text-primary: #14171c;
+  --text-secondary: #434b59;
+  --text-muted: #596373;
+
+  --accent-solid: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-fg: #ffffff;
+  --accent-text: #1d4ed8;
+  --accent-tint: #eaf1fe;
+  --focus-ring: #2563eb;
+
+  --success-bg: #e7f6ee;
+  --success-border: #a7d7be;
+  --success-fg: #0f5c3a;
+  --success-solid: #0f766e;
+
+  --warning-bg: #fdf3dc;
+  --warning-border: #e7c97a;
+  --warning-fg: #7a4f00;
+  --warning-solid: #b45309;
+
+  --danger-bg: #fdecee;
+  --danger-border: #f0b5be;
+  --danger-fg: #991b1b;
+  --danger-solid: #b91c1c;
+  --danger-hover: #991b1b;
+
+  --info-bg: #eaf1fe;
+  --info-border: #b8cdfa;
+  --info-fg: #1e40af;
+
+  --shadow-float: 0 18px 44px -12px rgba(20, 23, 28, 0.16), 0 0 0 1px var(--border-subtle);
+}
+
+/* Classic theme safety fallback when UI v2 flag is disabled */
+[data-ui-mode="classic"] {
+  color-scheme: dark;
+  background-color: #090c10;
+  color: #e6edf3;
 }
 
 body {
-  background-color: #090c10;
-  color: #e6edf3;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 code,
 pre,
 .font-mono {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  background: var(--accent-solid);
+  color: var(--accent-fg);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Global accessible focus-visible ring */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.skeleton {
+  background-color: var(--surface-subtle);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
