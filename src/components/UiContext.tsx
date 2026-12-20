@@ -86,12 +86,21 @@ export function UiProvider({ children }: { children: React.ReactNode }) {
   }, [uiMode, setUiMode]);
 
   const setTheme = useCallback((nextTheme: ThemeMode) => {
+    const root = document.documentElement;
+    root.classList.add("theme-switching");
     setThemeState(nextTheme);
+    root.setAttribute("data-theme", nextTheme);
+    root.classList.toggle("dark", nextTheme === "dark");
     try {
       window.localStorage.setItem("sentinel_theme", nextTheme);
     } catch {
       // ignore
     }
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        root.classList.remove("theme-switching");
+      });
+    });
   }, []);
 
   const toggleTheme = useCallback(() => {

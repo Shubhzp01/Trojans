@@ -248,7 +248,7 @@ export const Input = React.forwardRef<
         borderColor: hasError ? "var(--danger-fg)" : "var(--border-control)",
         ...style,
       }}
-      className={`w-full min-h-[44px] lg:min-h-[38px] rounded-md border px-3 py-2 text-[13px] placeholder:opacity-75 focus-ring transition-colors ${className}`}
+      className={`w-full min-h-[44px] lg:min-h-[38px] rounded-md border px-3 py-2 text-[13px] placeholder:opacity-75 focus-ring ${className}`}
       {...rest}
     />
   );
@@ -268,7 +268,7 @@ export const Textarea = React.forwardRef<
         borderColor: hasError ? "var(--danger-fg)" : "var(--border-control)",
         ...style,
       }}
-      className={`w-full rounded-md border p-3 text-[13px] leading-relaxed placeholder:opacity-75 focus-ring transition-colors ${className}`}
+      className={`w-full rounded-md border p-3 text-[13px] leading-relaxed placeholder:opacity-75 focus-ring ${className}`}
       {...rest}
     />
   );

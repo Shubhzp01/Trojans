@@ -148,7 +148,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         borderColor: "transparent",
                       }
                 }
-                className="flex min-h-[38px] items-center gap-2.5 rounded-md border px-2.5 text-[13px] font-medium hover:opacity-90 focus-ring transition-colors"
+                className="flex min-h-[38px] items-center gap-2.5 rounded-md border px-2.5 text-[13px] font-medium hover:opacity-90 focus-ring"
               >
                 <Icon
                   className="h-4 w-4 shrink-0"
@@ -350,7 +350,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 color: active ? "var(--accent-text)" : "var(--text-muted)",
                 borderTopColor: active ? "var(--accent-solid)" : "transparent",
               }}
-              className="flex flex-col items-center justify-center gap-1 min-h-[58px] border-t-2 text-[11px] font-medium focus-ring transition-colors"
+              className="flex flex-col items-center justify-center gap-1 min-h-[58px] border-t-2 text-[11px] font-medium focus-ring"
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
               <span>{item.shortLabel}</span>

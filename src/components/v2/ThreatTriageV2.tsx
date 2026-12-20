@@ -380,8 +380,9 @@ export function ThreatTriageV2() {
                       style={{
                         backgroundColor: isSelected ? "var(--surface-subtle)" : "transparent",
                         borderLeftColor: isSelected ? "var(--accent-solid)" : "transparent",
+                        color: "var(--text-primary)",
                       }}
-                      className="w-full text-left px-4 py-3.5 border-l-[3px] flex items-start justify-between gap-3 hover:opacity-95 focus-ring transition-colors cursor-pointer"
+                      className="w-full text-left px-4 py-3.5 border-l-[3px] flex items-start justify-between gap-3 hover:opacity-95 focus-ring cursor-pointer"
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -401,7 +402,7 @@ export function ThreatTriageV2() {
                         </div>
                         <div
                           style={{ color: "var(--text-muted)" }}
-                          className="text-[11px] font-mono break-all"
+                          className="text-[11px] font-mono [overflow-wrap:anywhere]"
                         >
                           {ev.sourceIpOrNode} &rarr; {ev.target}
                         </div>
@@ -485,7 +486,7 @@ export function ThreatTriageV2() {
                   <dt style={{ color: "var(--text-muted)" }} className="text-[11px] font-medium">
                     Source node / IP
                   </dt>
-                  <dd className="mt-0.5 font-mono break-all">{selectedEvent.sourceIpOrNode}</dd>
+                  <dd className="mt-0.5 font-mono [overflow-wrap:anywhere]">{selectedEvent.sourceIpOrNode}</dd>
                 </div>
                 <div>
                   <dt style={{ color: "var(--text-muted)" }} className="text-[11px] font-medium">
